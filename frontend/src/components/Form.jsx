@@ -7,29 +7,24 @@ const Form = () => {
     const [experience,setExperience] = useState('')
     const [status,setStatus] = useState('')
 
-    const submit = async()=>{
+    const submit = async(e)=>{
+        e.preventDefault()
         const newForm = {name,email,postion,experience,status}
         console.log(newForm)
 
     }
-    const clear = ()=>{
-        setName=""
-        setEmail=''
-        setExperience=''
-        setPosition=''
-        setStatus=''
-    }
   return (
     <div className='bg-gray-100 py-3'>
         <h1 className='text-xl mb-3 font-semibold'>Add/Edit Candidate</h1>
-        <form className='grid grid-cols-2 gap-2'>
-            <div className='flex flex-col'>
+        <form  onSubmit={submit}>
+            <div className='grid grid-cols-2 gap-2'>
+                    <div className='flex flex-col'>
                 <label htmlFor="">Name*</label>
                 <input value={name} onChange={(e)=>setName(e.target.value)} type="text" required placeholder='Enter full name' className='p-2 border border-gray-300'/>
             </div>
             <div className='flex flex-col'>
                 <label htmlFor="">Email*</label>
-                <input  value={email} onChange={(e)=>setEmail(e.target.value)} type="text" required placeholder='name@example.com' className='p-2 border border-gray-300'/>
+                <input  value={email} onChange={(e)=>setEmail(e.target.value)} type="email" required placeholder='name@example.com' className='p-2 border border-gray-300'/>
             </div>
             <div className='flex flex-col'>
                 <label htmlFor="">Position*</label>
@@ -49,12 +44,16 @@ const Form = () => {
                     <option value="rejected">Rejected</option>
                 </select>
             </div>
-        </form>
-        <div className='flex justify-end items-center gap-5'>
+            
+            </div>
+            <div className='flex justify-end items-center gap-5'>
             <button className='border border-gray-300 p-4 rounded-lg' type='submit'>Save</button>
             <button className='border border-gray-300 p-4 rounded-lg' type='submit'>Clear</button>
 
         </div>
+            
+        </form>
+        
         <p>In React, connect these inputs to components state (comtrolled components),perform validations on submit and support both adding and ending candidates.</p>
 
     </div>
